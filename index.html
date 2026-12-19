@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Sleuth</title>
+    <link rel="stylesheet" href="appstyles.css">
+</head>
+
+<body>
+    <div class="top">
+    
+    <h1 style="size: 20px;">ROACH CINEMA-SLEUTH</h1>
+    <p>Do you have a favourite actor from a film and want to see more of them, but don't know where to start?</p>
+    <p>Well now you CAN!</p>
+     <p>With Roach Cinema Sleuth, getting your favourite actor/crew members films is as easy as typing in the search bar!</p>
+
+        
+    </div>
+
+    <h1>Show Finder</h1>
+  <p class="sub">Search for a show by their title or actor by selecting below</p>
+
+  <form id="search-form">
+    <fieldset>
+      <label><input type="radio" name="mode" value="show" checked> Show title</label>
+      <label><input type="radio" name="mode" value="cast"> Cast member</label>
+    </fieldset>
+    <input type="search" id="search" placeholder="e.g. Feud" aria-label="Search" required>
+    <button type="submit" id="load-button">Search</button>
+  </form>
+
+  <div id="message" role="status"></div>
+  <div id="people" class="people" hidden></div>
+
+  <div class="filters">
+    <select id="genre" aria-label="Filter by genre"><option value="all">All genres</option></select>
+    <select id="status" aria-label="Filter by status"><option value="all">All statuses</option></select>
+  </div>
+
+  <section id="summary" hidden aria-live="polite">
+    <div id="summary-image"></div>
+    <div>
+      <h2 id="summary-title"></h2>
+      <p id="summary-text"></p>
+      <h3 id="seasons-heading" hidden></h3>
+      <ul id="seasons-list"></ul>
+    </div>
+  </section>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Show</th>
+          <th id="extra-head">Rating</th>
+          <th>Genres</th>
+          <th>Status</th>
+          <th>Premiered</th>
+          <th>Total Runtime</th>
+          <th>View Summary</th>
+          <th>Cast</th></tr>
+      </thead>
+      <tbody id="show-rows"></tbody>
+    </table>
+  </div>
+
+  <section id="cast" hidden>
+    <h2 id="cast-title"></h2>
+    <ul id="cast-list"></ul>
+  </section>
+
+  <script type="text/javascript" src="apiJava.js"></script>
+
+</body>
+
+</html>
